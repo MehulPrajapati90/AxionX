@@ -5,3 +5,26 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum UserType {
+  USER
+  ADMIN
+  MODERATOR
+}
+
+model User {
+  id          String  @id @default(cuid())
+  clerkId     String  @unique
+  email       String  @unique
+  isCommunity Boolean @default(false)
+  type UserType @default(USER)
+  firstName   String?
+  lastName    String?
+  imageUrl    String?
+
+  bio String? @db.VarChar(500)
+  username String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
